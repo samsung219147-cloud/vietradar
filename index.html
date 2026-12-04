@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VietRadar</title>
+<meta name="theme-color" content="#0f766e">
+<style>
+:root {
+  --bg: #f4f7f7; --surface: #ffffff; --ink: #1c2b2a; --muted: #5a6b69; --line: #d6e0df;
+  --brand: #0f766e; --brand-dark: #0b5d57; --brand-soft: #e3f1ef; --warn-bg: #fff4d6; --warn-ink: #7a5a00; --stroke: #ffffff;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f1716; --surface: #172221; --ink: #e6f0ef; --muted: #9bb0ad; --line: #2c3d3b;
+    --brand: #3fb5aa; --brand-dark: #6fd0c6; --brand-soft: #1d3331; --warn-bg: #3a2f10; --warn-ink: #f0d98a; --stroke: #172221;
+  }
+}
+* { box-sizing: border-box; }
+html { word-break: keep-all; overflow-wrap: break-word; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: "Malgun Gothic", "Apple SD Gothic Neo", "Noto Sans KR", system-ui, sans-serif; line-height: 1.55; }
+button { font: inherit; color: inherit; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--brand); outline-offset: 2px; }
+
+header.top { display: flex; align-items: center; gap: 12px; padding: 12px 16px; background: var(--surface); border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+.logo { font-weight: 800; font-size: 20px; letter-spacing: .2px; color: var(--brand-dark); }
+.logo span { color: var(--brand); }
+.badge { background: var(--warn-bg); color: var(--warn-ink); border-radius: 999px; padding: 2px 10px; font-size: 12.5px; font-weight: 700; }
+.spacer { flex: 1; }
+.btn { border: 1px solid var(--brand); background: var(--surface); color: var(--brand-dark); border-radius: 8px; padding: 8px 14px; font-weight: 700; }
+.btn:hover { background: var(--brand-soft); }
+.primary { border: 0; background: var(--brand); color: #fff; border-radius: 8px; padding: 10px 16px; font-weight: 700; width: 100%; margin-top: 14px; }
+:root[data-theme="dark"] .primary, .primary { color: #fff; }
+.primary:hover { background: var(--brand-dark); }
+
+.picker { padding: 12px 16px 4px; background: var(--surface); border-bottom: 1px solid var(--line); }
+#tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
+#tabs button { border: 1px solid var(--line); background: transparent; padding: 6px 12px; border-radius: 8px; font-weight: 700; color: var(--muted); }
+#tabs button[aria-selected="true"] { background: var(--brand); border-color: var(--brand); color: #fff; }
+#chips { display: flex; flex-wrap: wrap; gap: 6px; padding-bottom: 10px; }
+.chip { border: 1px solid var(--line); background: var(--bg); padding: 5px 12px; border-radius: 999px; font-size: 14px; }
+.chip[aria-pressed="true"] { background: var(--brand-soft); border-color: var(--brand); color: var(--brand-dark); font-weight: 700; }
+
+main { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(320px, .95fr); gap: 16px; padding: 16px; max-width: 1200px; margin: 0 auto; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px; }
+#mapwrap { position: relative; }
+.maphead { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; flex-wrap: wrap; margin-bottom: 6px; }
+.maphead h2 { margin: 0; font-size: 16px; }
+#legend { display: flex; align-items: center; gap: 4px; font-size: 12px; color: var(--muted); }
+#legend i { width: 22px; height: 12px; border-radius: 2px; border: 1px solid var(--line); display: inline-block; }
+#map { display: block; width: 100%; height: min(78vh, 760px); }
+.unit { cursor: pointer; outline: none; }
+.unit .edge path { fill: none; stroke: var(--stroke); stroke-width: 3; stroke-linejoin: round; pointer-events: none; }
+.unit .fill path { stroke: none; transition: opacity .1s; }
+.unit:hover .fill path { opacity: .78; }
+.unit.sel .edge path, .unit:focus-visible .edge path { stroke: #e0563b; stroke-width: 6; }
+.selrow { display: flex; flex-wrap: wrap; gap: 8px 16px; padding-bottom: 12px; }
+.sel { display: flex; align-items: center; gap: 8px; flex: 1 1 260px; min-width: 0; }
+.sel label { font-weight: 700; font-size: 14px; white-space: nowrap; }
+.sel select { flex: 1; min-width: 0; max-width: 100%; font: inherit; padding: 9px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--ink); }
+.sel select:disabled { opacity: .6; }
+.metricbar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: 4px 0; font-size: 13px; color: var(--muted); }
+#metrics { display: flex; gap: 6px; flex-wrap: wrap; }
+.chip.small { padding: 3px 10px; font-size: 13px; }
+.metricnote { font-size: 12.5px; color: var(--muted); margin: 2px 0 6px; }
+a.src { font-size: 11.5px; color: var(--brand-dark); margin-left: 4px; white-space: nowrap; }
+.gap { color: var(--warn-ink); background: var(--warn-bg); padding: 7px 10px; border-radius: 8px; font-size: 13px; }
+ul.facts-list { margin: 4px 0 0; padding-left: 18px; font-size: 14px; }
+ul.facts-list li { margin: 4px 0; }
+.srcline { font-size: 12px; color: var(--muted); margin: 4px 0; }
+.proxy { background: var(--brand-soft); padding: 7px 10px; border-radius: 8px; font-size: 14px; margin: 8px 0; }
+details { max-width: 1200px; margin: 0 auto; text-align: left; }
+summary { cursor: pointer; font-weight: 700; color: var(--brand-dark); }
+.dstatus { font-size: 13px; line-height: 1.55; padding-top: 6px; }
+.dstatus ul { padding-left: 18px; }
+#tip { position: absolute; pointer-events: none; background: #14201f; color: #fff; padding: 6px 10px; border-radius: 8px; font-size: 13px; line-height: 1.4; z-index: 5; width: 180px; }
+#tip span { opacity: .7; font-size: 12px; }
+
+#panel h2 { margin: 0 0 6px; font-size: 20px; }
+#panel h2 small { font-size: 13px; color: var(--muted); font-weight: 400; margin-left: 6px; }
+#panel h3 { margin: 18px 0 6px; font-size: 14.5px; color: var(--brand-dark); }
+.hint { color: var(--muted); margin: 4px 0 6px; font-size: 14px; }
+.back { border: 0; background: none; color: var(--brand-dark); font-weight: 700; padding: 0 0 8px; }
+.facts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 8px 0 0; }
+.facts div { background: var(--bg); border-radius: 8px; padding: 8px 10px; }
+.facts dt { font-size: 12px; color: var(--muted); }
+.facts dd { margin: 0; font-weight: 800; font-size: 17px; }
+.facts dd small { font-weight: 400; color: var(--muted); font-size: 12px; }
+ol.top, ol.prods, ul.sellers { list-style: none; margin: 0; padding: 0; }
+ol.top li button { display: grid; grid-template-columns: 24px 1fr 90px 32px; gap: 8px; align-items: center; width: 100%; background: transparent; border: 0; border-bottom: 1px solid var(--line); padding: 9px 2px; text-align: left; }
+ol.top li button:hover { background: var(--brand-soft); }
+ol.prods li { display: grid; grid-template-columns: 24px 1fr 90px; gap: 8px; align-items: center; padding: 7px 2px; border-bottom: 1px solid var(--line); }
+.n { width: 22px; height: 22px; border-radius: 50%; background: var(--brand); color: #fff; display: inline-grid; place-items: center; font-size: 12px; font-weight: 700; }
+.nm small { color: var(--muted); font-size: 12px; margin-left: 4px; }
+.bar { background: var(--brand-soft); height: 8px; border-radius: 4px; overflow: hidden; display: block; }
+.bar i { display: block; height: 100%; background: var(--brand); }
+ul.sellers li { display: flex; flex-direction: column; padding: 7px 10px; border: 1px solid var(--line); border-radius: 8px; margin-bottom: 6px; }
+ul.sellers small { color: var(--muted); }
+.note { margin: 14px 0 0; font-size: 12.5px; color: var(--warn-ink); background: var(--warn-bg); padding: 8px 10px; border-radius: 8px; }
+
+#modal { position: fixed; inset: 0; background: rgba(10,20,19,.55); display: flex; justify-content: center; align-items: flex-start; overflow: auto; padding: 20px 12px; z-index: 20; }
+#modal[hidden] { display: none; }
+.sheet { background: #fff; color: #1c2b2a; width: 100%; max-width: 760px; border-radius: 10px; padding: 24px 28px; }
+.sheet h1 { font-size: 20px; margin: 10px 0 8px; color: #0b5d57; }
+.sheet h2 { font-size: 15px; margin: 16px 0 4px; color: #0b5d57; }
+.sheet table { width: 100%; border-collapse: collapse; font-size: 13.5px; margin: 6px 0; }
+.sheet th, .sheet td { border: 1px solid #c4d3d1; padding: 5px 8px; text-align: left; }
+.sheet th { background: #e3f1ef; }
+.sheet ol, .sheet ul { margin: 4px 0; padding-left: 22px; }
+.rp-head { display: flex; justify-content: space-between; border-bottom: 2px solid #0f766e; padding-bottom: 4px; color: #0f766e; font-weight: 800; }
+.rp-date { font-weight: 400; color: #5a6b69; }
+.rp-note { font-size: 12px; color: #6b5a1c; background: #fff4d6; padding: 8px 10px; border-radius: 6px; margin-top: 12px; }
+.actions { display: flex; gap: 8px; justify-content: flex-end; margin-bottom: 12px; flex-wrap: wrap; }
+.actions .primary { width: auto; margin: 0; }
+
+footer { text-align: center; color: var(--muted); font-size: 12.5px; padding: 6px 16px 24px; }
+
+@media (max-width: 860px) {
+  main { grid-template-columns: 1fr; padding: 12px 16px; }
+  #map { height: 62vh; }
+  .sheet { padding: 16px; }
+}
+@media print {
+  @page { size: A4; margin: 18mm; }
+  body > *:not(#modal) { display: none !important; }
+  #modal { position: static; background: none; padding: 0; overflow: visible; display: block; }
+  .actions { display: none !important; }
+  .sheet { max-width: none; padding: 0; border-radius: 0; box-shadow: none; }
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="logo">Viet<span>Radar</span></div>
+  <span class="badge" title="모든 수치에 출처를 달았고, 확인하지 못한 자료는 '자료 없음'으로 표시합니다">출처 기반 · 34개 성·시</span>
+  <div class="spacer"></div>
+  <button type="button" class="btn" id="openReport">보고서 보기</button>
+</header>
+
+<section class="picker" aria-label="산업과 제품 선택">
+  <div class="selrow">
+    <div class="sel"><label for="selIndustry">산업</label><select id="selIndustry"></select></div>
+    <div class="sel"><label for="selProduct">제품·서비스</label><select id="selProduct"></select></div>
+  </div>
+</section>
+
+<main>
+  <section class="card" id="mapwrap" aria-label="베트남 지도">
+    <div class="maphead">
+      <h2>베트남 34개 성·시 · <span id="curcat"></span></h2>
+      <div id="legend" aria-hidden="true"></div>
+    </div>
+    <div class="metricbar"><span>지도 색 기준</span><div id="metrics"></div></div>
+    <p id="metricnote" class="metricnote"></p>
+    <svg id="map" role="group" aria-label="베트남 성·시 지도"></svg>
+    <div id="tip" hidden></div>
+  </section>
+
+  <aside class="card" id="panel" aria-live="polite"></aside>
+</main>
+
+<footer>
+  <details>
+    <summary>데이터 현황과 한계 (눌러서 보기)</summary>
+    <div class="dstatus">
+      <p><b>확보한 실제 데이터</b></p>
+      <ul>
+        <li>34개 성·시 인구·면적 (위키백과 표, 2024년 말 추정으로 연도 표기 없음 → 통계청 원자료 대조 필요)</li>
+        <li>2025년 GRDP 성장률·성장 기여도 34곳 전체 (베트남 통계청 공식 보도자료)</li>
+        <li>분류별 전국 단위 판매사·시장 구조 (각 항목에 출처 링크, 연도·기준이 서로 다름)</li>
+        <li>일부 지역의 공장·본사·FDI 정보</li>
+      </ul>
+      <p><b>확보하지 못한 데이터</b></p>
+      <ul>
+        <li>성·시별 분류별 판매량·유행 순위 (공개 자료 없음)</li>
+        <li>성·시별 농경지·농약·비료 사용량 (통계청 연감 파일 접근 못함)</li>
+        <li>기업별·지역별 시장점유율 (유료 보고서에만 존재)</li>
+        <li>KOTRA 자료는 복합비료 보고서 1건만 읽음. 나머지는 사이트에서 직접 받아 추가 필요</li>
+        <li>생물농약 허가 제품·등록 업체 전체 목록 (공식 PDF 파싱 미완료)</li>
+      </ul>
+      <p>"대리 지표"는 위 실제 통계로 계산한 추정치이며 해당 분류의 실제 수요가 아닙니다. 지도 경계는 GADM 4.1(개편 전 63개)을 개편 후 34개로 묶어 그렸습니다.</p>
+    </div>
+  </details>
+</footer>
+
+<div id="modal" hidden role="dialog" aria-modal="true" aria-label="요약 보고서">
+  <div>
+    <div class="actions">
+      <button type="button" class="primary" id="printReport">PDF로 저장 (인쇄 창에서 'PDF로 저장' 선택)</button>
+      <button type="button" class="btn" id="csvReport">표(CSV) 다운로드</button>
+      <button type="button" class="btn" id="closeReport">닫기</button>
+    </div>
+    <div class="sheet" id="reportbody"></div>
+  </div>
+</div>
+
+<script src="geo.js"></script>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
