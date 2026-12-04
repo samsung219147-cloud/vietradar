@@ -217,6 +217,19 @@
     if (m.gap || !m.sellers.length) html += '<p class="gap">' + esc(m.gap || "확인된 판매사 자료가 없습니다.") + "</p>";
     return html;
   }
+  // 선택한 산업의 KOTRA·무역협회 보고서 링크와 베트남 전시회
+  function listReports(ind) {
+    const rs = REPORTS[ind] || [];
+    if (!rs.length) return '<p class="gap">이 산업에서 확인된 KOTRA·무역협회 보고서 링크가 없습니다.</p>';
+    return '<ul class="facts-list">' + rs.map((r) => '<li><a class="rp" href="' + esc(r.u) + '" target="_blank" rel="noopener">' + esc(r.t) + "</a>" + (r.y ? " <small>(" + r.y + ")</small>" : "") + "</li>").join("") +
+      '</ul><p class="srcline">검색으로 찾은 일부 목록이며 전체가 아닙니다. 수치는 옮기지 않았으니 원문으로 확인하세요.</p>';
+  }
+  function listExpos(ind) {
+    const es = EXPOS[ind] || [];
+    if (!es.length) return '<p class="gap">이 산업에서 확인된 베트남 전시회가 없습니다.</p>';
+    return '<ul class="sellers">' + es.map((e) => "<li><b>" + esc(e.n) + "</b><small>" + esc(e.w) + " · " + esc(e.note) + ' <a class="src" href="' + esc(EXPO_SRC[e.s].url) + '" target="_blank" rel="noopener" title="' + esc(EXPO_SRC[e.s].label) + '">' + esc(host(EXPO_SRC[e.s].url)) + "</a></small></li>").join("") +
+      '</ul><p class="srcline">목록 사이트 기준이며 일정이 확정이 아닌 것이 많습니다. 참가 전 주최 측 공식 사이트로 확인하세요.</p>';
+  }
   function sitesFor(u) {
     const c = cat();
     return (SITES[u.id] || []).filter((s) => c.ids.includes(s.cat) || s.cat === c.group);
@@ -264,6 +277,8 @@
     if (c.itemNote) html += '<p class="gap">' + esc(c.itemNote) + "</p>";
     html += "<h3>시장 현황 (전국)</h3>" + (listFacts(m) || '<p class="gap">확인된 시장 자료가 없습니다.</p>');
     html += "<h3>주요 판매사·기업 (전국)</h3>" + listSellers(m);
+    html += "<h3>해외시장정보 (KOTRA·무역협회)</h3>" + listReports(state.industry);
+    html += "<h3>베트남 전시회</h3>" + listExpos(state.industry);
     if (state.sel) html += '<button type="button" class="primary" id="mkreport">보고서 만들기</button>';
     el.innerHTML = html;
     el.querySelectorAll("button[data-id]").forEach((b) => b.addEventListener("click", () => select(b.dataset.id)));
@@ -315,8 +330,11 @@
     h += "<h2>주요 판매사·기업 (전국)</h2>";
     if (m && m.sellers.length) h += "<ul>" + m.sellers.map((x) => (note(x.src), "<li><b>" + esc(x.n) + "</b> — " + esc(x.d) + "</li>")).join("") + "</ul>";
     else h += "<p>" + esc((m && m.gap) || "확인된 자료 없음") + "</p>";
+    const rs = REPORTS[state.industry] || [], es = EXPOS[state.industry] || [];
+    h += "<h2>해외시장정보 (KOTRA·무역협회)</h2>" + (rs.length ? "<ul>" + rs.map((r) => "<li>" + esc(r.t) + (r.y ? " (" + r.y + ")" : "") + " — " + esc(r.u) + "</li>").join("") + "</ul>" : "<p>확인된 자료 없음</p>");
+    h += "<h2>베트남 전시회</h2>" + (es.length ? "<ul>" + es.map((e) => "<li><b>" + esc(e.n) + "</b> — " + esc(e.w) + " (" + esc(e.note) + ")</li>").join("") + "</ul><p>일정이 확정이 아닌 것이 많으므로 주최 측 공식 사이트로 확인하세요.</p>" : "<p>확인된 자료 없음</p>");
     if (valueOf(UNITS[0], met) !== null) {
-      h += "<h2>상위 지역 (" + esc(METRICS.find((x) => x.id === met).label) + ")</h2><table><tr><th>순위</th><th>지역</th><th>권역</th><th>값</th></tr>" +
+      h += "<h2>상위 지역 ("+ esc(METRICS.find((x) => x.id === met).label) + ")</h2><table><tr><th>순위</th><th>지역</th><th>권역</th><th>값</th></tr>" +
         ranking(met).slice(0, 8).map((u, i) => "<tr><td>" + (i + 1) + "</td><td>" + u.ko + "</td><td>" + u.sub + "</td><td>" + fmt(u, met) + "</td></tr>").join("") + "</table>";
     }
     h += "<h2>출처</h2><ol class=\"srcs\">" + [...used].filter((k) => SRC[k]).map((k) => "<li>" + esc(SRC[k].label) + " — " + esc(SRC[k].url) + "</li>").join("") + "</ol>";

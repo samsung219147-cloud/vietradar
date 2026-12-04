@@ -402,3 +402,103 @@ const ITEMS = {
   fert: ["유기질 비료", "퇴비", "액비", "복합비료(NPK)", "요소 비료", "인산·칼리 비료", "미량요소 비료", "토양 개량제", "바이오차(숯)", "석회·규산질", "미생물 비료", "지렁이 분변토", "상토·배지", "해조류 추출 비료", "아미노산 비료", "엽면시비제", "완효성 비료", "비료 살포 장비", "토양 분석 서비스", "비료 유통"],
   smartfarm: ["관개·점적 시스템", "토양 센서", "기상 센서", "온실 시설", "수직농장", "수경재배 시스템", "드론 촬영·방제", "농업 데이터 플랫폼", "환경 제어(온습도)", "LED 생육등", "자동 급이·급수", "수확 로봇", "농업 기계(트랙터)", "저온 저장·콜드체인", "농산물 선별기", "가축 사육 IoT", "양식 IoT(새우)", "농업 보험·금융 서비스", "농업 컨설팅·교육", "농산물 유통 플랫폼"]
 };
+// ---------- 해외시장정보: KOTRA·무역협회 보고서 링크 (산업별) ----------
+// 제목은 KOTRA 해외시장뉴스·해외경제정보드림·무역협회 원문 그대로입니다. 연도는 제목에 있는 경우만 적었습니다.
+// 수치는 옮기지 않았고, 원문 링크로 확인하도록 했습니다. 이 목록은 검색으로 찾은 일부이며 전체가 아닙니다.
+const K = "https://dream.kotra.or.kr/kotranews/cms/news/actionKotraBoardDetail.do?SITE_NO=3&MENU_ID=180&CONTENTS_NO=1&bbsGbn=243&bbsSn=243&pNttSn=";
+const REPORTS = {
+  agri: [
+    { t: "베트남 비료시장 동향", u: K + "189756" },
+    { t: "베트남 농업 발전의 밑거름, 유기비료 시장 분석", u: K + "207276" },
+    { t: "Agri Vietnam 2025로 보는 베트남 스마트팜 트렌드", y: 2025, u: K + "231598" },
+    { t: "베트남 식품시장에 부는 유기농 열풍", u: K + "194300" },
+    { t: "2023년 베트남 농림어업 정보", y: 2023, u: "https://dream.kotra.or.kr/user/extra/kotranews/bbs/linkView/jsp/Page.do?dataIdx=209347" },
+    { t: "베트남 농업, 고부가산업으로 도약 준비", u: "https://news.kotra.or.kr/user/globalAllBbs/kotranews/album/2/globalBbsDataAllView.do?dataIdx=141394" }
+  ],
+  beauty: [
+    { t: "Global Market Report 25-098 소비재 정책·트렌드 변화 속 베트남 생활소비재 진출 전략", y: 2025, u: "https://dl.kotra.or.kr/pyxis-api/2/digital-files/79fb6eb2-694b-44bf-acbd-20def1358549" },
+    { t: "베트남 화장품 시장의 새로운 도약, 현지 생산 확대에 주목", u: "https://dream.kotra.or.kr/dream/cms/news/actionKotraBoardDetail.do?SITE_NO=2&MENU_ID=3550&bbsSn=243&pNttSn=233969&CONTENTS_NO=1" },
+    { t: "베트남 뷰티 시장 트렌드, 친환경 천연 화장품", u: K + "215202" },
+    { t: "베트남 건강기능식품 시장동향", u: "https://dream.kotra.or.kr/user/extra/kotranews/bbs/linkView/jsp/Page.do?dataIdx=184279" },
+    { t: "최근 3년간 우리 기업의 문의가 많았던 베트남 건강기능식품 시장동향", u: K + "207937" },
+    { t: "베트남 식용 콜라겐 시장 동향", u: "https://dream.kotra.or.kr/kotranews/cms/news/actionKotraBoardDetail.do?SITE_NO=3&MENU_ID=190&CONTENTS_NO=2&bbsGbn=254&bbsSn=254&pNttSn=192364" },
+    { t: "베트남, '건강한 소비'에 빠지다 (무역협회 무역뉴스)", u: "https://www.kita.net/cmmrcInfo/cmmrcNews/cmmrcNews/cmmrcNewsDetail.do?nIndex=59754&recommendId=0" }
+  ],
+  life: [
+    { t: "Global Market Report 25-098 소비재 정책·트렌드 변화 속 베트남 생활소비재 진출 전략", y: 2025, u: "https://dl.kotra.or.kr/pyxis-api/2/digital-files/79fb6eb2-694b-44bf-acbd-20def1358549" },
+    { t: "베트남 식품시장에 부는 유기농 열풍", u: K + "194300" }
+  ],
+  digital: [
+    { t: "QR결제에서 BNPL까지, 베트남 핀테크의 끝없는 진화", u: K + "227815" },
+    { t: "사라지는 현금 결제: 성장하는 베트남 전자결제 시장", u: K + "216223" },
+    { t: "전통 금융서비스를 건너뛴 베트남의 핀테크산업", u: K + "188555" },
+    { t: "베트남 전자지갑 시장 동향", u: K + "189750" },
+    { t: "베트남 디지털 전환 본격 추진... 5G·AI·핀테크 등 성장 기회 확대", u: "https://dream.kotra.or.kr/dream/cms/news/actionKotraBoardDetail.do?SITE_NO=2&MENU_ID=3550&CONTENTS_NO=1&bbsGbn=243&bbsSn=243&pNttSn=225637" },
+    { t: "베트남의 디지털 전환: 최근 정부의 주요 정책과 현황", u: K + "216656" }
+  ],
+  semi: [
+    { t: "2025년 베트남 전자산업 정보", y: 2025, u: "https://dream.kotra.or.kr/kotranews/cms/news/actionKotraBoardDetail.do?CONTENTS_NO=1&MENU_ID=200&SITE_NO=3&bbsGbn=403&bbsSn=403&pNttSn=229175" },
+    { t: "동남아 반도체 허브로 도약하는 베트남", u: K + "210412" },
+    { t: "베트남 FDI 유입 증가 요인과 글로벌 제조기지로 도약하기 위한 과제", u: "https://dream.kotra.or.kr/kotranews/cms/news/actionKotraBoardDetail.do?SITE_NO=3&MENU_ID=100&bbsSn=322&pNttSn=223240&CONTENTS_NO=1" },
+    { t: "2026 진출 환경 시장 분석 진출전략 (KOTRA 자료 25-172, 베트남)", y: 2026, u: "https://dl.kotra.or.kr/pyxis-api/2/digital-files/1237a32c-9525-4854-9ffd-3edf7a9983d7" }
+  ],
+  battery: [
+    { t: "빠르게 성장하는 베트남 E 모빌리티 시장, 어디까지 왔나?", u: "https://dream.kotra.or.kr/kotranews/cms/news/actionKotraBoardDetail.do?SITE_NO=3&MENU_ID=180&bbsSn=243&pNttSn=225490&CONTENTS_NO=1" },
+    { t: "2026 진출 환경 시장 분석 진출전략 (KOTRA 자료 25-172, 베트남)", y: 2026, u: "https://dl.kotra.or.kr/pyxis-api/2/digital-files/1237a32c-9525-4854-9ffd-3edf7a9983d7" }
+  ],
+  mobility: [
+    { t: "빠르게 성장하는 베트남 E 모빌리티 시장, 어디까지 왔나?", u: "https://dream.kotra.or.kr/kotranews/cms/news/actionKotraBoardDetail.do?SITE_NO=3&MENU_ID=180&bbsSn=243&pNttSn=225490&CONTENTS_NO=1" },
+    { t: "베트남에서 VF3 흥행, 소형 전기차 유행 시작되나?", u: "https://dream.kotra.or.kr/user/extra/kotranews/bbs/linkView/jsp/Page.do?dataIdx=218722" },
+    { t: "2025년 베트남 자동차산업 정보", y: 2025, u: "https://dream.kotra.or.kr/kotranews/cms/news/actionKotraBoardDetail.do?SITE_NO=3&MENU_ID=200&bbsSn=403&pNttSn=227419&CONTENTS_NO=1" }
+  ],
+  nuclear: [
+    { t: "베트남 제8차 국가전력개발계획(PDP8) 훑어보기", u: "https://dream.kotra.or.kr/kotranews/cms/news/actionKotraBoardDetail.do?SITE_NO=3&MENU_ID=100&CONTENTS_NO=1&bbsGbn=322&bbsSn=322&pNttSn=203159" },
+    { t: "2024년 베트남 전력 및 에너지 산업 정보", y: 2024, u: "https://dream.kotra.or.kr/dream/cms/news/actionKotraBoardDetail.do?SITE_NO=2&MENU_ID=3350&CONTENTS_NO=1&bbsGbn=403&bbsSn=403&pNttSn=222857" },
+    { t: "에너지 전환과 인프라 투자가 견인하는 베트남 전력기자재 시장", u: "https://dream.kotra.or.kr/kotranews/cms/news/actionKotraBoardDetail.do?SITE_NO=3&MENU_ID=180&bbsSn=243&pNttSn=238417&CONTENTS_NO=1" },
+    { t: "성장하는 베트남 전력 및 전력기자재 시장", u: K + "195716" }
+  ],
+  hydrogen: [
+    { t: "베트남에 불어오는 신재생에너지 바람", u: K + "187859" },
+    { t: "베트남 제8차 국가전력개발계획(PDP8) 훑어보기", u: "https://dream.kotra.or.kr/kotranews/cms/news/actionKotraBoardDetail.do?SITE_NO=3&MENU_ID=100&CONTENTS_NO=1&bbsGbn=322&bbsSn=322&pNttSn=203159" },
+    { t: "에너지 전환과 인프라 투자가 견인하는 베트남 전력기자재 시장", u: "https://dream.kotra.or.kr/kotranews/cms/news/actionKotraBoardDetail.do?SITE_NO=3&MENU_ID=180&bbsSn=243&pNttSn=238417&CONTENTS_NO=1" }
+  ],
+  bio: [
+    { t: "베트남 의료기기 시장동향", u: "https://dream.kotra.or.kr/kotranews/cms/news/actionKotraBoardDetail.do?SITE_NO=3&MENU_ID=190&bbsSn=254&pNttSn=221167&CONTENTS_NO=2" },
+    { t: "베트남 의료용기기 시장 동향", u: "https://dream.kotra.or.kr/user/extra/kotranews/bbs/linkView/jsp/Page.do?dataIdx=230277" },
+    { t: "편리하고 스마트하게! 성장하는 베트남 헬스케어 시장", u: K + "217563" },
+    { t: "베트남 디지털 헬스케어 및 의료기기 시장의 도약", u: "https://news.kotra.or.kr/user/globalBbs/kotranews/782/globalBbsDataView.do?setIdx=243&dataIdx=190237" },
+    { t: "베트남의 공립·민간의료 시장 비교 및 베트남 의료시장 진출 기회", u: K + "196881" }
+  ],
+  ai: [
+    { t: "베트남 디지털 전환 본격 추진... 5G·AI·핀테크 등 성장 기회 확대", u: "https://dream.kotra.or.kr/dream/cms/news/actionKotraBoardDetail.do?SITE_NO=2&MENU_ID=3550&CONTENTS_NO=1&bbsGbn=243&bbsSn=243&pNttSn=225637" },
+    { t: "베트남의 디지털 전환: 최근 정부의 주요 정책과 현황", u: K + "216656" }
+  ],
+  comm: [
+    { t: "베트남 디지털 전환 본격 추진... 5G·AI·핀테크 등 성장 기회 확대", u: "https://dream.kotra.or.kr/dream/cms/news/actionKotraBoardDetail.do?SITE_NO=2&MENU_ID=3550&CONTENTS_NO=1&bbsGbn=243&bbsSn=243&pNttSn=225637" },
+    { t: "2025년 베트남 전자산업 정보", y: 2025, u: "https://dream.kotra.or.kr/kotranews/cms/news/actionKotraBoardDetail.do?CONTENTS_NO=1&MENU_ID=200&SITE_NO=3&bbsGbn=403&bbsSn=403&pNttSn=229175" }
+  ]
+};
+
+// ---------- 베트남 전시회 (산업별) ----------
+// 목록 사이트(tradefairdates, ntradeshows)에 등록된 일정이며 확정이 아닌 것이 많습니다. 참가 전 주최 측 공식 사이트로 확인해야 합니다.
+const EXPO_SRC = [
+  { label: "tradefairdates, 호찌민 2027년 6월 전시회 목록", url: "https://www.tradefairdates.com/Fairs-Ho+Chi+Minh-R3341-T2-S3.html" },
+  { label: "tradefairdates, 하노이 2027년 3월 전시회 목록", url: "https://www.tradefairdates.com/Fairs-Hanoi-R3339-T2-S2.html" },
+  { label: "ntradeshows, 베트남 전시회 목록", url: "https://www.ntradeshows.com/vietnam?page=3" }
+];
+const EXPOS = {
+  agri: [
+    { n: "Agri Vietnam 2027", w: "2027-06-23~25 · SECC, 호찌민", note: "농기계·장비·기술 국제전. 2025년 행사는 수용성 비료·영양제 부스가 많고 스마트팜 관심이 커졌다고 KOTRA가 보고", s: 0 },
+    { n: "Hortex Vietnam 2027", w: "일정 확인 필요 · SECC, 호찌민", note: "농기계 분야로 분류된 목록", s: 0 },
+    { n: "Livestock Vietnam 2027", w: "일정 확인 필요", note: "국제 농산품 가공업 전문 전시회로 등록", s: 2 }
+  ],
+  beauty: [
+    { n: "VietBeauty 2027", w: "일정 확인 필요 · SECC, 호찌민", note: "뷰티·헬스 분야로 분류된 목록", s: 2 }
+  ],
+  semi: [
+    { n: "Vietnam ETE 2027", w: "일정 확인 필요 · SECC, 호찌민", note: "전기·전자 장비 기술 분야로 분류된 목록", s: 2 }
+  ],
+  robot: [
+    { n: "Viet Industry 2027 (Cleanfact & RHVAC Vietnam 2027 동시 개최)", w: "2027-06-09~11 · VEC, 하노이", note: "산업 인프라·건설·유틸리티 분야 국제전", s: 1 }
+  ]
+};
